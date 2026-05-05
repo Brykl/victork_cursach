@@ -98,10 +98,10 @@ int get_month_stats(SensorData *data, int records_count, MonthReportData *month_
 int print_month_stats(SensorData *data, int records_count) {
     MonthReportData month_reports[COUNT_OF_MONTHS];
     get_month_stats(data, records_count, month_reports);
-    printf("----------------------------------------------------------\n");
-printf("| %-9s | %10s | %10s | %10s |\n",
+    printf("---------------------------------------------------\n");
+printf("| %-8s | %10s | %10s | %10s |\n",
        "Month", "Avg Val", "Min Val", "Max Val");
-printf("----------------------------------------------------------\n");
+printf("---------------------------------------------------\n");
 
 for (int i = 0; i < COUNT_OF_MONTHS; i++) {
     printf("| %s%s | %10.2f | %10d | %10d |\n",
@@ -112,7 +112,7 @@ for (int i = 0; i < COUNT_OF_MONTHS; i++) {
            month_reports[i].max_month_voltage);
 }
 
-printf("----------------------------------------------------------\n");
+printf("---------------------------------------------------\n");
 
 
 
