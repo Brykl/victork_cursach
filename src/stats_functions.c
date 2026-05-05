@@ -35,7 +35,7 @@ const char * const MonthPadding[] = {
 };
 
 
-int get_average_month_voltage(SensorData *data, int records_count, int number_of_month) {
+float get_average_month_voltage(SensorData *data, int records_count, int number_of_month) {
     int sum = 0;
     int count = 0;
 
@@ -50,7 +50,7 @@ int get_average_month_voltage(SensorData *data, int records_count, int number_of
         return 0;
     }
 
-    return sum / count;
+    return (float)sum / count;
 }
 
 
@@ -104,7 +104,7 @@ printf("| %-9s | %10s | %10s | %10s |\n",
 printf("----------------------------------------------------------\n");
 
 for (int i = 0; i < COUNT_OF_MONTHS; i++) {
-    printf("| %s%s | %10d | %10d | %10d |\n",
+    printf("| %s%s | %10.2f | %10d | %10d |\n",
            month_reports[i].month_name,
            MonthPadding[i],
            month_reports[i].average_month_voltage,
