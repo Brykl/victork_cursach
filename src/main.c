@@ -92,6 +92,21 @@ int main(int argc, char *argv[]) {
 
         records_count = read_csv(filename, report_data, MAX_RECORDS_FOR_ONE_YEAR);
 
+
+        // //TEST 
+        // printf("records_count = %d\n", records_count);
+
+        // for (int i = 0; i < records_count && i < 10; i++) {
+        //     printf("%d;%d;%d;%d;%d;%d\n",
+        //     report_data[i].year,
+        //     report_data[i].month,
+        //     report_data[i].day,
+        //     report_data[i].hour,
+        //     report_data[i].minute,
+        //     report_data[i].value);
+        // }
+        // // END test
+
         if (records_count < 0) {
             printf("Ошибка парсера csv. выход из программы с кодом 1\n");
             free(report_data);
