@@ -3,6 +3,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+
+#include "parse_csv.h"
+#include "stats_functions.h"
+
+#define MAX_RECORDS_FOR_ONE_YEAR 1100000
 #define COUNT_OF_FLAGS 3
 #define COUNT_OF_FLAGS_WITH_VALUE 2
 #define INDEX_OF_FLAG_H 0
@@ -54,6 +59,8 @@ void handleFlags (int argc, char **argv, int *flags, char **filename, int *month
 
 int main(int argc, char *argv[]) {
 
+    int records_count = 0;
+
     int flags[COUNT_OF_FLAGS];
     char *filename = NULL;
     int month = 0;
@@ -74,10 +81,38 @@ int main(int argc, char *argv[]) {
         return 0;
     }
 
-    //TODO:
-    // FIX this hard code on real functions
-    // printf("flag_f = %d; filename = %s; flag_m = %d; month = %d\n", flag_f, filename, flag_m, month);
+    switch (flag_f)
+    {
+    case 1: {
+        SensorData *report_data = calloc(MAX_RECORDS_FOR_ONE_YEAR, sizeof(SensorData));
+        if (report_data == NULL) {
+            printf("Не удалось выделить память для данных отчета.\n");
+            return 1;
+        }
 
+        records_count = read_csv(filename, report_data, MAX_RECORDS_FOR_ONE_YEAR);
+
+        if (records_count < 0) {
+            printf("Ошибка парсера csv. выход из программы с кодом 1\n");
+            free(report_data);
+            return 1;
+        }
+
+        printf("Прочитано корректных записей: %d\n", records_count);
+
+        // TODO:
+        // написать настоящие функции вывода
+        int result = flag_m ? print_month_stats() : print_year_stats();
+        (void)result;
+
+        free(report_data);
+        break;
+    }
+    default:
+        printf("Флаг f не найден, укажите корректный путь к csv файлу.\n");
+        printf("Пример использования ./cli -f example.csv\n");
+        return 1;
+    }
 
     return 0;
 }
