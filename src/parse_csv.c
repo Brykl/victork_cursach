@@ -1,12 +1,6 @@
 #include "parse_csv.h"
 
 #include <stdio.h>
-#define COUNT_NUMBERS_OF_YEAR 4
-#define COUNT_NUMBERS_OF_MONTH 2 
-#define COUNT_NUMBERS_OF_DAY 2
-#define COUNT_NUMBERS_OF_HOUR 2
-#define COUNT_NUMBERS_OF_MINUTE 2
-#define COUNT_NUMBERS_OF_VALUE 3
 
 enum {
     CSV_ERROR = -1,

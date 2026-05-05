@@ -117,7 +117,7 @@ int main(int argc, char *argv[]) {
 
         // TODO:
         // написать настоящие функции вывода
-        int result = flag_m ? print_month_stats() : print_year_stats();
+        int result = print_month_stats(report_data, records_count);
         (void)result;
 
         free(report_data);
